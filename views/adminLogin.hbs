@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="/style/userLogin.css">
+
+<div class="login-container">
+    <h1>LinkedIn</h1>
+    <h3>Admin Login</h3>
+    <p class="small-text">Sign in to access the dashboard</p>
+
+    <form action="/admin/login" method="post">
+        <input type="email" placeholder="Admin Email" name="email">
+        <input type="password" placeholder="Password" name="password">
+        <button type="submit" class="btn">Sign In</button>
+        <input type="hidden" name="message" id="message" value="{{message}}">
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded',()=>{
+
+        const message=document.getElementById('message').value;
+
+        if(message)
+        {
+            Swal.fire(message);
+        }
+    })
+</script>

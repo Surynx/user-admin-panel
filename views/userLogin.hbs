@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="/style/userLogin.css">
+
+<div class="login-container">
+    <h1>LinkedIn</h1>
+    <form action="/user/login" method="post">
+        <input type="email" placeholder="Email" name="email" id="mail" onchange="emailValidate()">
+        <input type="password" placeholder="Password" name="password">
+        <button type="submit" class="btn">Log In</button>
+        <input type="hidden" id="message" value="{{message}}">
+    </form>
+    <p class="small-text">
+        Don't have an account? <a href="/user/signup">Sign up</a>
+    </p>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded",()=>{
+        const message=document.getElementById('message').value;
+
+        if(message)
+        {
+            Swal.fire(message);
+        }
+    })
+</script>

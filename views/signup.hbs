@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="/style/userLogin.css">
+
+<div class="login-container">
+    <h1>LinkedIn</h1>
+    <h3>Create your account</h3>
+
+    <form onsubmit="return formValidate(event)" action="/user/signup" method="post">
+        <input type="email" placeholder="Email" id="mail" name="email">
+        <input type="text" placeholder="Username" id="name" name="username">
+        <input type="password" placeholder="Password" id="pass" name="password">
+        <input type="password" placeholder="Confirm Password" id="confPass" name="confPassword">
+        <button type="submit" class="btn">Sign Up</button>
+        <input type="text" id="message" name="message" value="{{{message}}}" hidden>
+    </form>
+
+    <p class="small-text">
+        Already have an account? <a href="/user/login">Log In</a>
+    </p>
+</div>
+
+<script src="/js/Validation.js"></script>
+
+<script>
+
+document.addEventListener('DOMContentLoaded',()=>{
+    const message=document.getElementById('message').value;
+    if(message)
+    {
+        Swal.fire(message);
+    }
+});
+
+</script>
+
