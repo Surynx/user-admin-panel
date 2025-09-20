@@ -46,6 +46,18 @@ app.get('/:id',(req,res)=>{
     res.sendFile(path.join(__dirname,'public','html','404.html'));
 });
 
+//error handling middleware
+
+app.use((err,req,res,next)=>{
+    if(err) {
+        res.status(500).send('Server Error');
+    } else {
+        next();
+    }
+}) 
+
+
+
 const port=process.env.PORT;
 
 app.listen(port,()=>console.log(`Server is running in ${port}...✅`));

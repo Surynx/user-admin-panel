@@ -30,7 +30,7 @@ function isAdmin(req,res,next)
     }
     else
     {
-        res.send("Denied Access");
+        res.send("Access Denied");
     }
 }
 

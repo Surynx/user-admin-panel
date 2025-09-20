@@ -91,4 +91,4 @@ async function signupUser(req, res) {
     }
 }
 
-export {signupUser,renderLogin,renderSignup,auth,renderDash,logout};
+export { signupUser,renderLogin,renderSignup,auth,renderDash,logout };
